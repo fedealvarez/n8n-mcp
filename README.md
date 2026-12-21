@@ -4,14 +4,28 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that 
 
 ## Features
 
-- **Workflows** -- list, inspect, activate, and deactivate workflows
-- **Executions** -- list (with date-range filtering), inspect, retry, and stop executions
-- **Credentials** -- list credentials and inspect credential schemas
-- **Tags** -- list tags and view tags per workflow
-- **Users** -- list users and get user details
-- **Variables** -- list environment variables
-- **Projects** -- list and inspect projects
-- **Audit** -- run a security audit on the n8n instance
+Targets the public API of **n8n 2.50.12** (`/api/v1`), limited to what works on
+**Community Edition** (no license).
+
+- **Workflows** -- list, inspect, create, update, delete, archive/unarchive, publish/unpublish, version history, dependencies, partial runs (`run_workflow`), tags, transfer to another user
+- **Executions** -- list (status, workflow, date range), inspect with node filtering/truncation and redaction control, retry, stop one or many, tags
+- **Credentials** -- list, get, create, update, delete, test, dependencies, transfer, type schemas
+- **Data tables** -- tables, columns, and rows (query, insert, update, upsert, delete, clear), dependencies
+- **Users & roles** -- list/get/invite/delete users, list built-in roles
+- **Tags**, **insights summary** (last 7 days), **security audit**, **discover**
+- **Instance admin** -- community node packages, OpenTelemetry settings, Public API rate limits
+
+### Not included (needs an n8n license)
+
+These 2.50.12 endpoints return 403 on Community Edition, so the server leaves them out:
+projects and project members (`feat:projectRole:admin`), folders (`feat:folders`),
+variables (`feat:variables`), source control (`feat:sourceControl`), custom roles
+(`feat:customRoles`), changing a user's global role and sharing credentials globally
+(`feat:advancedPermissions`, sharing), evaluations/test runs (evaluations quota),
+LDAP, SAML, OIDC, log streaming, security policy, role-mapping rules, promotions, and
+node/credential type policies. Agents and AI preferences are also refused on our
+instance, and n8n packages (beta) are not verified on CE. Insights only cover the last
+7 days without a license.
 
 ## Prerequisites
 
