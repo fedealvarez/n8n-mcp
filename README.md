@@ -71,17 +71,29 @@ Add the server to your Claude Code MCP configuration (`~/.claude.json` or projec
 ```json
 {
   "mcpServers": {
-    "n8n-api": {
+    "n8nApi": {
       "command": "node",
       "args": ["/absolute/path/to/n8n-mcp/dist/index.js"],
       "env": {
-        "N8N_BASE_URL": "https://your-n8n-instance.com",
-        "N8N_API_KEY": "your-api-key"
+        "N8N_STAGING_BASE_URL": "https://your-staging-n8n-instance.com",
+        "N8N_STAGING_API_KEY": "your-staging-api-key",
+        "N8N_PROD_BASE_URL": "https://your-prod-n8n-instance.com",
+        "N8N_PROD_API_KEY": "your-prod-api-key"
       }
     }
   }
 }
 ```
+
+### Environments
+
+The server can talk to a staging and a prod instance at once. Configure either or both
+with `N8N_<ENV>_BASE_URL` and `N8N_<ENV>_API_KEY`. Every tool takes a required
+`environment` argument (`"staging"` or `"prod"`); there is no default, so each call says
+which instance it targets. Only configured environments are accepted, and errors are
+prefixed with the environment, e.g. `[staging] Error: ...`.
+
+The older `N8N_BASE_URL` / `N8N_API_KEY` pair still works and is treated as prod.
 
 ### With other MCP clients
 

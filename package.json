@@ -1,6 +1,6 @@
 {
   "name": "n8n-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "MCP server for querying and managing n8n deployments via REST API",
   "main": "dist/index.js",
   "type": "module",
