@@ -1,4 +1,5 @@
-import "dotenv/config";
+import { config as loadEnv } from "dotenv";
+import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -6,6 +7,11 @@ import { z } from "zod";
 import { N8nClient } from "./n8n-client.js";
 
 // ── Environments ──────────────────────────────────────────────────────
+// Load the repo's .env (next to dist/), not the caller's working directory:
+// Claude Code starts the server from whatever folder the session is in.
+// Variables set in the MCP config take precedence over .env.
+loadEnv({ path: fileURLToPath(new URL("../.env", import.meta.url)), quiet: true });
+
 // Each environment needs N8N_<ENV>_BASE_URL and N8N_<ENV>_API_KEY.
 // The legacy N8N_BASE_URL / N8N_API_KEY pair is read as prod.
 
